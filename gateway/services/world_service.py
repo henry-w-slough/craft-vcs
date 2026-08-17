@@ -1,5 +1,6 @@
-from ..repositories.world_repository import WorldRepository
-
+from repositories.world_repository import WorldRepository
+from models.responses.world_create_response import WorldCreateResponse
+from models.requests.world_create_request import WorldCreateRequest
 
 class WorldService:
 
@@ -9,8 +10,8 @@ class WorldService:
         self.world_repository = world_repository
 
 
-    async def add_world(self) -> None:
-        return await self.world_repository.add_world()
+    async def add_world(self, world_create_request: WorldCreateRequest) -> WorldCreateResponse:
+        return await self.world_repository.add_world(world_create_request)
 
 
     async def download_world_by_id(self) -> None:

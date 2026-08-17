@@ -14,4 +14,3 @@ def register_exception_handlers(app: FastAPI):
     @app.exception_handler(Exception)
     async def general_exception(request: Request, exc: Exception):
         return JSONResponse(status_code=500, content={"error": "Unhandled exception occurred."})
-    
