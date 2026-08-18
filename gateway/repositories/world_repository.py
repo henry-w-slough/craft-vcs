@@ -1,7 +1,7 @@
 import httpx
 
 from models.responses.world_create_response import WorldCreateResponse
-from models.requests.world_create_request import WorldCreateRequest
+from models.world import World
 from utility import http_client
 import config
 
@@ -14,17 +14,25 @@ class WorldRepository:
         self.client_connection = httpx.AsyncClient()
 
 
-    async def add_world(self, world_create_request: WorldCreateRequest) -> WorldCreateResponse:
+    async def add_world(self, world: World) -> WorldCreateResponse:
 
         metadata_response = await http_client.send_request(
             self.client_connection,
             "post",
             f"{config.METADATA_ADDRESS}/worlds",
-            json={}
+        )
+
+        world_metadata = metadata_response.json()
+
+        storage_response = await http_client.send_request(
+            self.client_connection,
+            "post",
+            f"{config.STORAGE_ADDRESS}/worlds/{world_metadata["id"]}",
+            json={"file_paths": world.file_paths}
         )
 
         return WorldCreateResponse(
-            path_presigned_urls={}
+            presigned_urls=storage_response.json()["presigned_urls"]
         )
 
 

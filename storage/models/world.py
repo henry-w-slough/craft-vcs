@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
 
-class WorldUpdateRequest(BaseModel):
-    
+class World(BaseModel):
+
     file_paths: list[str]

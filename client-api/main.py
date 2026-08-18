@@ -52,7 +52,12 @@ async def main():
                 f"{backend_address}/worlds", 
                 json={"file_paths": paths}
             )
-            print(gateway_response)
+
+            for path, url in gateway_response.json()["presigned_urls"].items():
+                
+                
+
+
 
 if __name__ == "__main__":
     asyncio.run(main())
