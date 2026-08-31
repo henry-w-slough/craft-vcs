@@ -1,3 +1,3 @@
 
-HOST = "localhost"
-PORT = 8000
+GATEWAY_ADDRESS = "http://localhost:8060"
+
